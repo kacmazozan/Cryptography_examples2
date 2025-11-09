@@ -155,7 +155,7 @@ ctext = [0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1,
 
 #Lets check the length of the ctext
 length_ctext = len(ctext)
-# I have a know plain text. The plain text message starts with "Dear Student"
+# I have a known plain text. The plain text message starts with "Dear Student"
 # So Dear Student xor with key stream is transformed into the starting 12 bytes of cipher text
 # 12 bytes * 7(in this context we use 7 bits ascii) = 84 bits.
 known_plain_text = "Dear Student"
@@ -204,7 +204,7 @@ produced_keystream = [0]*length
 for i in range(len(produced_keystream)):
     produced_keystream[i] = LFSR(C,S)
                    
-print ("First period: ", FindPeriod(produced_keystream)) # first period is 16383
+print ("First period: ", FindPeriod(produced_keystream)) # first period is 114681
 #print ("keystream: ", produced_keystream)
 produced_keystream_str ="".join(map(str,produced_keystream))
 keystream_84bit_str = "".join(map(str,keystream_84bit))
@@ -223,4 +223,3 @@ print("Plain text is:")
 print()
 print(plain_text)
 
-print(len(S))

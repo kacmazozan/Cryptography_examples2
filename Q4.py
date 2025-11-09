@@ -72,7 +72,6 @@ def find_solutions(a,b,n):
         print("1 solution exist")
         one_sol = True
         many_sol =False
-        
     else:
         if b % gcd_a_n ==0:
             print(f"{gcd_a_n} many solutions exist")
@@ -82,11 +81,7 @@ def find_solutions(a,b,n):
         else: 
             one_sol =False
             many_sol= False
-            print(f"0  solutions exist")
-
-            
-            
-
+            print(f"0  solutions exist")           
     #calculate mod inverse of a and then multiply it with b.
     # x = a^-1 b mod n
     if one_sol:

@@ -140,19 +140,31 @@ print("Period of X1 keystream is ",T1)
 
 print()
 L1,C1 = BM(x1) 
-print(f"Linear complexity of x2 is {L1}, and the connection polynomial is {C1}")
+print(f"Linear complexity of x1 is {L1}, and the connection polynomial is {C1}")
 print()
 
 #In the x2, lets investigate it.
 T2 = FindPeriod(x2)                   # x2 is not periodic
-print("Period of X1 keystream is ",T2)
+print("Period of X2 keystream is ",T2)
 L2,C2 = BM(x2)
 print(f"Linear complexity of x2 is {L2}, and the connection polynomial is {C2}")
 print()
 
 T3 = FindPeriod(x3)
-print("Period of X1 keystream is ",T3)# x3 is not peridoic
+print("Period of X3 keystream is ",T3)# x3 is not peridoic
 L3,C3 = BM(x3)
 print(f"Linear complexity of x3 is {L3}, and the connection polynomial is {C3}")
 
 print()
+
+streams = [("x1", x1, L1), ("x2", x2, L2), ("x3", x3, L3)]
+
+print("Predictable")
+for name, stream, L in streams:
+    n = len(stream)
+    threshold = n // 2
+    if L <= threshold:
+        print(f"{name}: Linear complexity L = {L} <= n/2 = {threshold} → Predictable")
+    else:
+        print(f"{name}: Linear complexity L = {L} > n/2 = {threshold} →   High complexity")
+

@@ -64,11 +64,8 @@ checkQ1a(order)
 #Therefore n must be a multiple of 726.
 # 
 # 
-# s
 # 
-# 
-# 
-# 
+
 phi_of_726 = phi(726)
 print(f"There are {phi_of_726} primitive roots of {n}") 
 
